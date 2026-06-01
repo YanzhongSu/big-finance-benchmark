@@ -23,7 +23,7 @@ or email `alexwang@rogo.ai`.
 | | |
 |---|---|
 | `big_finance_harness/` | Python package: ReAct agent, tools, judge, types |
-| `scripts/` | Orchestrator (eval + grade), analysis, plotting |
+| `scripts/` | Orchestrator (eval + grade), Harbor export, analysis, plotting |
 | `tests/` | Test suite (40 tests, no network deps) |
 | `data/` | Public 50-item subset (`big_finance_subset.jsonl`) + datasheet |
 
@@ -101,6 +101,22 @@ See [`data/README.md`](data/README.md) for schema and provenance, and
 [`data/DATASHEET.md`](data/DATASHEET.md) for the full datasheet. The held-back
 remainder of the benchmark is available on request through the maintainer; place
 it at `data/big_finance_full.jsonl` to swap into the commands below.
+
+## Harbor export
+
+To run these questions against Harbor-compatible agents, export the dataset as
+Harbor task directories:
+
+```bash
+.venv/bin/python scripts/export_harbor_dataset.py \
+  --dataset data/big_finance_subset.jsonl \
+  --out-dir ../harbor/datasets/big-finance-benchmark \
+  --overwrite
+```
+
+Each exported task asks the agent to write `/app/final_answer.json` and includes
+a verifier that scores normalized exact answer matches plus numeric values such
+as prices and percentages.
 
 ## Quickstart
 
